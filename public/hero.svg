@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="820" viewBox="0 0 1200 820">
+  <defs>
+    <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#22d3ee" stop-opacity="0.85"/>
+      <stop offset="1" stop-color="#a78bfa" stop-opacity="0.85"/>
+    </linearGradient>
+    <linearGradient id="g2" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#0b1020" stop-opacity="0.0"/>
+      <stop offset="1" stop-color="#0b1020" stop-opacity="0.65"/>
+    </linearGradient>
+    <filter id="blur" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="18"/>
+    </filter>
+  </defs>
+
+  <rect width="1200" height="820" rx="44" fill="rgba(255,255,255,0.03)"/>
+  <circle cx="260" cy="210" r="180" fill="#22d3ee" opacity="0.25" filter="url(#blur)"/>
+  <circle cx="960" cy="220" r="220" fill="#a78bfa" opacity="0.22" filter="url(#blur)"/>
+  <circle cx="780" cy="680" r="220" fill="#22d3ee" opacity="0.14" filter="url(#blur)"/>
+
+  <g opacity="0.6">
+    <path d="M120 610c120-70 230-105 350-105s230 35 350 105" fill="none" stroke="rgba(255,255,255,0.35)" stroke-width="10" stroke-linecap="round"/>
+    <path d="M160 650c95-50 190-75 310-75s215 25 310 75" fill="none" stroke="rgba(255,255,255,0.25)" stroke-width="10" stroke-linecap="round"/>
+  </g>
+
+  <!-- Stylized JCB -->
+  <g transform="translate(260 245)">
+    <rect x="0" y="260" width="640" height="120" rx="28" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.18)"/>
+    <rect x="120" y="185" width="210" height="110" rx="22" fill="rgba(255,255,255,0.07)" stroke="rgba(255,255,255,0.18)"/>
+    <rect x="155" y="205" width="90" height="55" rx="12" fill="rgba(34,211,238,0.18)" stroke="rgba(34,211,238,0.35)"/>
+    <rect x="260" y="205" width="50" height="55" rx="12" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.18)"/>
+
+    <path d="M340 260h105l85 58h90" fill="none" stroke="url(#g1)" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M520 318l56 72" fill="none" stroke="url(#g1)" stroke-width="14" stroke-linecap="round"/>
+    <path d="M580 390h105l40 55H585" fill="none" stroke="url(#g1)" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <circle cx="175" cy="390" r="42" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.25)" stroke-width="10"/>
+    <circle cx="510" cy="390" r="42" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.25)" stroke-width="10"/>
+    <circle cx="175" cy="390" r="18" fill="rgba(255,255,255,0.12)"/>
+    <circle cx="510" cy="390" r="18" fill="rgba(255,255,255,0.12)"/>
+
+    <rect x="25" y="305" width="75" height="60" rx="16" fill="rgba(34,211,238,0.14)" stroke="rgba(34,211,238,0.35)"/>
+  </g>
+
+  <rect x="0" y="0" width="1200" height="820" rx="44" fill="url(#g2)"/>
+</svg>
+

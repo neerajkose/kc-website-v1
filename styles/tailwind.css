@@ -1,0 +1,97 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg: 248 250 252;
+    --surface: 255 255 255;
+    --card: 255 255 255;
+    --border: 2 6 23;
+    --text: 2 6 23;
+    --muted: 71 85 105;
+    --brand: 14 165 233;
+    --brand2: 124 58 237;
+    --shadow: 0 18px 55px rgba(2, 6, 23, 0.16);
+  }
+
+  :root[data-theme='dark'] {
+    --bg: 7 10 18;
+    --surface: 9 14 26;
+    --card: 12 18 33;
+    --border: 255 255 255;
+    --text: 255 255 255;
+    --muted: 203 213 225;
+    --brand: 34 211 238;
+    --brand2: 167 139 250;
+    --shadow: 0 22px 75px rgba(0, 0, 0, 0.5);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply antialiased;
+    color: rgb(var(--text));
+    background: radial-gradient(1100px 780px at 10% -10%, rgba(var(--brand), 0.18), transparent 55%),
+      radial-gradient(900px 700px at 90% 0%, rgba(var(--brand2), 0.16), transparent 52%),
+      radial-gradient(900px 650px at 35% 110%, rgba(var(--brand), 0.08), transparent 55%), rgb(var(--bg));
+  }
+
+  :focus-visible {
+    outline: 2px solid rgba(var(--brand), 0.65);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .containerX {
+    @apply mx-auto w-full max-w-6xl px-5;
+  }
+
+  .card {
+    @apply relative overflow-hidden rounded-3xl border border-black/5 bg-white/65 shadow-soft backdrop-blur transition-transform duration-300;
+  }
+
+  :root[data-theme='dark'] .card {
+    @apply border-white/10 bg-white/5;
+  }
+
+  .card:hover {
+    @apply -translate-y-1 shadow-2xl;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-2xl px-4 py-3 text-sm font-semibold transition;
+  }
+
+  .btnPrimary {
+    @apply btn text-slate-950;
+    background: linear-gradient(135deg, rgb(var(--brand)), rgb(var(--brand2)));
+  }
+
+  .btnSecondary {
+    @apply btn border border-black/10 bg-white/70 text-slate-900 hover:bg-white;
+  }
+
+  :root[data-theme='dark'] .btnSecondary {
+    @apply border-white/10 bg-white/5 text-white hover:bg-white/10;
+  }
+
+  .btnGhost {
+    @apply btn border border-black/10 bg-white/60 text-slate-900 hover:bg-white;
+  }
+
+  :root[data-theme='dark'] .btnGhost {
+    @apply border-white/10 bg-white/5 text-white hover:bg-white/10;
+  }
+
+  .pill {
+    @apply inline-flex items-center gap-2 rounded-full border border-black/10 bg-white/60 px-4 py-2 text-xs text-slate-700;
+  }
+
+  :root[data-theme='dark'] .pill {
+    @apply border-white/10 bg-white/5 text-slate-200;
+  }
+}

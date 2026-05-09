@@ -1,0 +1,35 @@
+<svg width="1600" height="700" viewBox="0 0 1600 700" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Abstract hero banner background">
+  <defs>
+    <linearGradient id="g1" x1="200" y1="0" x2="1400" y2="700" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#22D3EE" stop-opacity="0.28" />
+      <stop offset="0.55" stop-color="#A78BFA" stop-opacity="0.22" />
+      <stop offset="1" stop-color="#22D3EE" stop-opacity="0.10" />
+    </linearGradient>
+    <radialGradient id="g2" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(420 170) rotate(35) scale(560 420)">
+      <stop stop-color="#0EA5E9" stop-opacity="0.35" />
+      <stop offset="1" stop-color="#0EA5E9" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="g3" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(1220 170) rotate(140) scale(620 460)">
+      <stop stop-color="#7C3AED" stop-opacity="0.26" />
+      <stop offset="1" stop-color="#7C3AED" stop-opacity="0" />
+    </radialGradient>
+    <pattern id="grid" width="56" height="56" patternUnits="userSpaceOnUse">
+      <path d="M56 0H0V56" stroke="white" stroke-opacity="0.08" stroke-width="1" />
+    </pattern>
+    <filter id="blur" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="28" />
+    </filter>
+  </defs>
+
+  <rect width="1600" height="700" fill="url(#g1)" />
+  <rect width="1600" height="700" fill="url(#grid)" />
+
+  <circle cx="360" cy="240" r="220" fill="url(#g2)" filter="url(#blur)" />
+  <circle cx="1240" cy="220" r="260" fill="url(#g3)" filter="url(#blur)" />
+  <circle cx="820" cy="640" r="260" fill="url(#g2)" opacity="0.55" filter="url(#blur)" />
+
+  <!-- Decorative strokes -->
+  <path d="M120 560C260 430 420 420 560 470C705 520 845 610 1040 580C1240 550 1350 430 1500 320" stroke="white" stroke-opacity="0.12" stroke-width="2" />
+  <path d="M160 120C340 220 520 240 700 200C900 155 1040 70 1320 120" stroke="white" stroke-opacity="0.10" stroke-width="2" />
+</svg>
+

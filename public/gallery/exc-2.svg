@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="600" viewBox="0 0 900 600">
+  <rect width="900" height="600" fill="#0b1020"/>
+  <rect x="40" y="40" width="820" height="520" rx="28" fill="rgba(110,231,255,0.08)" stroke="rgba(255,255,255,0.18)"/>
+  <g fill="none" stroke="rgba(255,255,255,0.78)" stroke-width="10" stroke-linecap="round">
+    <path d="M120 420h660"/>
+    <path d="M160 420c40-80 110-140 190-160"/>
+    <path d="M350 260c60-16 120-10 180 10"/>
+    <path d="M530 270c110 50 170 120 210 150"/>
+  </g>
+  <text x="70" y="110" font-family="Arial, sans-serif" font-size="34" fill="rgba(255,255,255,0.75)">Earthwork</text>
+</svg>
+

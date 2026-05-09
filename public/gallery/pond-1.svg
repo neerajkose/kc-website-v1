@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="600" viewBox="0 0 900 600">
+  <rect width="900" height="600" fill="#0b1020"/>
+  <rect x="40" y="40" width="820" height="520" rx="28" fill="rgba(124,58,237,0.10)" stroke="rgba(255,255,255,0.18)"/>
+  <path d="M230 420c50-90 120-140 220-140s170 50 220 140" fill="none" stroke="rgba(110,231,255,0.82)" stroke-width="10" stroke-linecap="round"/>
+  <path d="M280 420c40-60 95-90 170-90s130 30 170 90" fill="none" stroke="rgba(255,255,255,0.78)" stroke-width="10" stroke-linecap="round"/>
+  <text x="70" y="110" font-family="Arial, sans-serif" font-size="34" fill="rgba(255,255,255,0.75)">Pond Work</text>
+</svg>
+

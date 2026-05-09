@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="600" viewBox="0 0 900 600">
+  <rect width="900" height="600" fill="#0b1020"/>
+  <rect x="40" y="40" width="820" height="520" rx="28" fill="rgba(14,165,233,0.10)" stroke="rgba(255,255,255,0.18)"/>
+  <g fill="none" stroke="rgba(255,255,255,0.78)" stroke-width="10" stroke-linecap="round">
+    <path d="M130 420h640"/>
+    <path d="M190 360h520"/>
+    <path d="M250 300h400"/>
+  </g>
+  <text x="70" y="110" font-family="Arial, sans-serif" font-size="34" fill="rgba(255,255,255,0.75)">Land Leveling</text>
+</svg>
+
