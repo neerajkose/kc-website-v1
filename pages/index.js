@@ -44,7 +44,6 @@ import {
   GiWaterDrop,
   GiHouse,
   GiCardboardBox,
-  GiBriefcase,
 } from 'react-icons/gi';
 
 import { SiWhatsapp } from 'react-icons/si';
@@ -74,12 +73,10 @@ const SECTION_IDS = ['home', 'about', 'services', 'why', 'gallery', 'contact'];
 const IMAGES = {
   hero: '/main-banner.jpeg',
   heroMobile: '/main-banner.jpeg',
-  about1: '/banner2.jpeg',
-  about2: '/banner3.jpeg',
-  about3:
-    'https://images.unsplash.com/photo-1578048123635-1a09afc1e773?w=800&h=600&fit=crop&q=80',
-  about4:
-    'https://images.unsplash.com/photo-1541888946425-d81bb19240f5?w=800&h=600&fit=crop&q=80',
+  about1: '/about1.jpeg',
+  about2: '/about2.jpeg',
+  about3: '/about3.jpeg',
+  about4: '/about4.jpeg',
   jcb: 'https://images.unsplash.com/photo-1541976590-713941681591?w=600&h=400&fit=crop&q=80',
   excavation:
     'https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?w=600&h=400&fit=crop&q=80',
@@ -120,7 +117,10 @@ const whatsappLink = () =>
 const mapEmbedUrl = () =>
   `https://www.google.com/maps?q=${encodeURIComponent(`${MAP_LAT},${MAP_LNG}`)}&z=16&output=embed`;
 
-const isEmailValid = (value) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value || '');
+const isEmailValid = (value) => {
+  if (!value || value.trim() === '') return true; // Empty is valid (optional)
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value || '');
+};
 const onlyDigits = (value) => (value || '').replace(/[^\d]/g, '');
 
 const validate = (form) => {
@@ -133,7 +133,8 @@ const validate = (form) => {
 
   if (name.length < 2) errors.name = 'min2';
   if (mobile.length < 10) errors.mobile = 'min10';
-  if (!isEmailValid(email)) errors.email = 'email';
+  // Email is now optional - only validate if provided
+  if (email && !isEmailValid(email)) errors.email = 'email';
   if (!service) errors.service = 'required';
   if (message.length < 10) errors.message = 'min10';
   return errors;
@@ -357,31 +358,86 @@ export default function HomePage() {
   };
 
   // Create a default gallery with working images
-  const defaultGallery = useMemo(() => [
-    { id: 1, src: IMAGES.jcb, alt: 'JCB Excavator at Work', category: 'jcb' },
-    { id: 2, src: IMAGES.excavation, alt: 'Excavation Work in Progress', category: 'excavation' },
-    { id: 3, src: IMAGES.leveling, alt: 'Land Leveling Service', category: 'level' },
-    { id: 4, src: IMAGES.pond, alt: 'Pond Digging Service', category: 'pond' },
-    { id: 5, src: IMAGES.material, alt: 'Construction Material Supply', category: 'material' },
-    { id: 6, src: IMAGES.jcb, alt: 'Heavy Equipment Operation', category: 'jcb' },
-    { id: 7, src: IMAGES.excavation, alt: 'Site Excavation', category: 'excavation' },
-    { id: 8, src: IMAGES.leveling, alt: 'Precision Leveling Work', category: 'level' },
-    { id: 9, src: IMAGES.pond, alt: 'Farm Pond Construction', category: 'pond' },
-    { id: 10, src: IMAGES.material, alt: 'Quality Material Supply', category: 'material' },
-    { id: 11, src: IMAGES.jcb, alt: 'JCB Services', category: 'jcb' },
-    { id: 12, src: IMAGES.excavation, alt: 'Deep Excavation', category: 'excavation' },
-  ], []);
+  const defaultGallery = useMemo(
+    () => [
+      { id: 1, src: IMAGES.jcb, alt: 'JCB Excavator at Work', category: 'jcb' },
+      {
+        id: 2,
+        src: IMAGES.excavation,
+        alt: 'Excavation Work in Progress',
+        category: 'excavation',
+      },
+      {
+        id: 3,
+        src: IMAGES.leveling,
+        alt: 'Land Leveling Service',
+        category: 'level',
+      },
+      {
+        id: 4,
+        src: IMAGES.pond,
+        alt: 'Pond Digging Service',
+        category: 'pond',
+      },
+      {
+        id: 5,
+        src: IMAGES.material,
+        alt: 'Construction Material Supply',
+        category: 'material',
+      },
+      {
+        id: 6,
+        src: IMAGES.jcb,
+        alt: 'Heavy Equipment Operation',
+        category: 'jcb',
+      },
+      {
+        id: 7,
+        src: IMAGES.excavation,
+        alt: 'Site Excavation',
+        category: 'excavation',
+      },
+      {
+        id: 8,
+        src: IMAGES.leveling,
+        alt: 'Precision Leveling Work',
+        category: 'level',
+      },
+      {
+        id: 9,
+        src: IMAGES.pond,
+        alt: 'Farm Pond Construction',
+        category: 'pond',
+      },
+      {
+        id: 10,
+        src: IMAGES.material,
+        alt: 'Quality Material Supply',
+        category: 'material',
+      },
+      { id: 11, src: IMAGES.jcb, alt: 'JCB Services', category: 'jcb' },
+      {
+        id: 12,
+        src: IMAGES.excavation,
+        alt: 'Deep Excavation',
+        category: 'excavation',
+      },
+    ],
+    [],
+  );
 
   // Use default gallery if GALLERY is empty or doesn't have valid images
   const galleryData = useMemo(() => {
     if (GALLERY && GALLERY.length > 0 && GALLERY[0].src) {
-      // Check if the first item has a valid src
-      const hasValidSrc = GALLERY.some(item => item.src && (item.src.startsWith('http') || item.src.startsWith('/')));
+      const hasValidSrc = GALLERY.some(
+        (item) =>
+          item.src && (item.src.startsWith('http') || item.src.startsWith('/')),
+      );
       if (hasValidSrc) {
         return GALLERY.map((item, index) => ({
           ...item,
           id: item.id || index,
-          category: item.category || 'all'
+          category: item.category || 'all',
         }));
       }
     }
@@ -425,9 +481,9 @@ export default function HomePage() {
     const nowErrors = validate(form);
     if (Object.keys(nowErrors).length) return;
 
-    const serviceId = process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID;
-    const templateId = process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID;
-    const publicKey = process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY;
+    const serviceId = 'service_riyq1as';
+    const templateId = 'template_8ac48yl';
+    const publicKey = 'rW_p4GYnUB0LJqPXZ';
 
     if (!serviceId || !templateId || !publicKey) {
       setToast({ type: 'error', message: dict.failure });
@@ -441,7 +497,7 @@ export default function HomePage() {
         templateId,
         {
           from_name: form.name.trim(),
-          from_email: form.email.trim(),
+          from_email: form.email.trim() || 'no-email-provided@example.com',
           mobile: onlyDigits(form.mobile),
           service_required: form.service,
           message: form.message.trim(),
@@ -498,22 +554,22 @@ export default function HomePage() {
   ];
 
   const stats = [
-    { number: '10+', label: 'Years Experience', icon: FiAward, delay: '0s' },
+    { number: '12+', label: 'Years of Excellence', icon: FiAward, delay: '0s' },
     {
-      number: '500+',
-      label: 'Projects Completed',
+      number: '850+',
+      label: 'Projects Completed Successfully',
       icon: FiCheckCircle,
       delay: '0.1s',
     },
     {
       number: '100%',
-      label: 'Client Satisfaction',
+      label: 'Client Satisfaction Guaranteed',
       icon: FiHeart,
       delay: '0.2s',
     },
     {
       number: '24/7',
-      label: 'Support Available',
+      label: 'Emergency Support Available',
       icon: FiClock,
       delay: '0.3s',
     },
@@ -522,77 +578,82 @@ export default function HomePage() {
   const whyChooseUs = [
     {
       icon: FiUsers,
-      title: 'Expert Team',
+      title: 'Expert Team of Professionals',
       description:
-        'Highly skilled and experienced operators with years of industry expertise.',
+        'Highly skilled and experienced operators with over a decade of industry expertise, ensuring precision and quality in every project.',
       delay: '0s',
     },
     {
       icon: FiCpu,
-      title: 'Modern Equipment',
+      title: 'State-of-the-Art Equipment',
       description:
-        'Latest machinery and construction equipment for efficient work.',
+        'Latest machinery and construction equipment including JCB, excavators, and bulldozers for efficient and timely project completion.',
       delay: '0.1s',
     },
     {
       icon: FiClock,
-      title: 'Timely Delivery',
-      description: 'Commitment to completing projects on time, every time.',
+      title: 'On-Time Project Delivery',
+      description:
+        'Commitment to completing projects within deadlines without compromising on quality, backed by efficient project management.',
       delay: '0.2s',
     },
     {
       icon: FiShield,
-      title: 'Safety First',
+      title: 'Safety-First Approach',
       description:
-        'Strict adherence to safety protocols and industry standards.',
+        'Strict adherence to safety protocols, industry standards, and regular equipment maintenance for maximum site safety.',
       delay: '0.3s',
     },
     {
       icon: FiDollarSign,
-      title: 'Competitive Pricing',
-      description: 'Best rates in the market without compromising on quality.',
+      title: 'Competitive & Transparent Pricing',
+      description:
+        'Best rates in the market with no hidden costs. Get detailed quotations and value-for-money services every time.',
       delay: '0.4s',
     },
     {
       icon: FiHeadphones,
-      title: '24/7 Support',
-      description: 'Round-the-clock customer support for all your queries.',
+      title: '24/7 Dedicated Support',
+      description:
+        'Round-the-clock customer support team ready to assist you with inquiries, updates, and emergency assistance anytime.',
       delay: '0.5s',
     },
   ];
 
   const testimonials = [
     {
-      name: 'Rajesh Kumar',
-      role: 'Property Developer',
+      name: 'Action for Social Advertisement (ASA)',
+      role: 'NGO, Bhopal',
       content:
-        'Excellent service! They completed the excavation work ahead of schedule with perfect precision.',
+        'Kose Construction was engaged by our NGO for the construction of Doha Modal and Dam projects. The team demonstrated exceptional professionalism, technical expertise, and commitment to quality throughout the project. They successfully delivered the infrastructure on time and within budget, meeting all our specifications. We are satisfied with their workmanship and dedication to community development projects.',
       rating: 5,
       image: 'https://randomuser.me/api/portraits/men/1.jpg',
     },
     {
-      name: 'Priya Sharma',
-      role: 'Homeowner',
+      name: 'Betul Biofuel Pvt Ltd.',
+      role: 'Corporate Client',
       content:
-        'Very professional team. The pond digging was done perfectly and within budget.',
+        'We hired Kose Construction for our industrial facility development. Their professional approach, modern equipment, and skilled workforce delivered outstanding results. They understood our requirements and completed the project within the committed timeline. A reliable choice for corporate construction needs.',
       rating: 5,
       image: 'https://randomuser.me/api/portraits/men/1.jpg',
     },
     {
-      name: 'Amit Patel',
-      role: 'Contractor',
+      name: 'Radha Swami Satsang Vyas Betul',
+      role: 'Community Organization',
       content:
-        'Best service in town. Highly recommended for all construction work.',
+        'Kose Construction regularly supplies quality construction materials for our projects in Betul. Their service is reliable, delivery is always on time, and the material quality is excellent. We are very satisfied with their professional approach and support.',
       rating: 5,
-      image: 'https://randomuser.me/api/portraits/men/2.jpg',
+      image: 'https://randomuser.me/api/portraits/men/1.jpg',
     },
   ];
 
   const benefits = [
-    'Fast Response',
-    'Skilled Operators',
-    'Modern Equipment',
-    'Best Prices',
+    '⚡ 30-Minute Response Time',
+    '👷 Certified Expert Operators',
+    '🏗️ Modern Equipment Fleet',
+    '💰 Best Price Guarantee',
+    '📋 Free Site Consultation',
+    '✅ Quality Workmanship',
   ];
 
   const ThemeIcon = theme === 'light' ? FiMoon : FiSun;
@@ -701,6 +762,9 @@ export default function HomePage() {
               <div className='hidden flex-col sm:flex'>
                 <span className='text-sm font-black leading-tight bg-gradient-to-r from-blue-600 to-cyan-600 bg-clip-text text-transparent dark:from-blue-400 dark:to-cyan-400'>
                   {dict.brand}
+                </span>
+                <span className='text-xs text-slate-500 dark:text-slate-400'>
+                  Construction & Excavation
                 </span>
               </div>
             </a>
@@ -876,135 +940,77 @@ export default function HomePage() {
           </div>
 
           <div className='relative z-20 mx-auto w-full max-w-7xl px-4 py-20 sm:px-6 sm:py-32 lg:px-8'>
-            <div className='grid items-center gap-12 lg:grid-cols-2 lg:gap-16'>
-              <div>
-                <div
-                  className='animate-fade-in-up'
-                  data-scroll>
-                  <div className='inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/15 px-4 py-2 text-sm font-semibold text-white backdrop-blur-md'>
-                    <span className='relative flex h-2.5 w-2.5'>
-                      <span className='absolute inline-flex h-full w-full animate-ping rounded-full bg-white opacity-75' />
-                      <span className='relative inline-flex h-2.5 w-2.5 rounded-full bg-white' />
-                    </span>
-                    Welcome to {dict.brand}
-                  </div>
+            <div className='max-w-4xl mx-auto text-center lg:text-left lg:mx-0'>
+              <div
+                className='animate-fade-in-up inline-block'
+                data-scroll>
+                <div className='inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/15 px-4 py-2 text-sm font-semibold text-white backdrop-blur-md'>
+                  <span className='relative flex h-2.5 w-2.5'>
+                    <span className='absolute inline-flex h-full w-full animate-ping rounded-full bg-white opacity-75' />
+                    <span className='relative inline-flex h-2.5 w-2.5 rounded-full bg-white' />
+                  </span>
+                  🏗️ Welcome to {dict.brand} - Your Trusted Construction Partner
                 </div>
+              </div>
 
-                <h1
-                  className='animate-fade-in-up mt-6 text-4xl font-black leading-tight tracking-tight text-white drop-shadow-2xl sm:text-5xl lg:text-6xl'
-                  data-scroll
-                  data-scroll-speed='0.5'>
-                  {dict.hero_h1}
-                </h1>
+              <h1
+                className='animate-fade-in-up mt-6 text-4xl font-black leading-tight tracking-tight text-white drop-shadow-2xl sm:text-5xl lg:text-7xl'
+                data-scroll
+                data-scroll-speed='0.5'>
+                {dict.hero_h1}
+              </h1>
 
-                <p
-                  className='animate-fade-in-up mx-auto mt-4 max-w-lg text-base leading-relaxed text-white/95 drop-shadow-lg sm:text-lg lg:mx-0'
-                  data-scroll
-                  data-scroll-delay='0.1'>
-                  {dict.hero_sub}
-                </p>
+              <p
+                className='animate-fade-in-up mx-auto mt-6 max-w-3xl text-lg leading-relaxed text-white/95 drop-shadow-lg sm:text-xl'
+                data-scroll
+                data-scroll-delay='0.1'>
+                {dict.hero_sub} We combine expertise, modern equipment, and
+                dedicated service to bring your construction dreams to life.
+              </p>
 
-                <div
-                  className='animate-fade-in-up mt-8 flex flex-wrap gap-4'
-                  data-scroll
-                  data-scroll-delay='0.2'>
-                  <a
-                    className='group relative flex items-center gap-2 overflow-hidden rounded-lg bg-gradient-to-r from-blue-600 to-blue-700 px-6 py-3 font-bold text-white shadow-lg transition-all hover:scale-105 active:scale-95'
-                    href={`tel:${PHONE}`}>
-                    <FiPhone className='h-5 w-5' />
-                    {dict.cta_call}
-                    <div className='absolute inset-0 -translate-x-full transform bg-white/20 transition-transform duration-300 group-hover:translate-x-0' />
-                  </a>
-                  <a
-                    className='group relative flex items-center gap-2 overflow-hidden rounded-lg bg-gradient-to-r from-green-500 to-green-600 px-6 py-3 font-bold text-white shadow-lg transition-all hover:scale-105 active:scale-95'
-                    href={whatsappLink()}
-                    target='_blank'
-                    rel='noopener noreferrer'>
-                    <SiWhatsapp className='h-5 w-5' />
-                    {dict.cta_whatsapp}
-                    <div className='absolute inset-0 -translate-x-full transform bg-white/20 transition-transform duration-300 group-hover:translate-x-0' />
-                  </a>
-                  <button
-                    className='rounded-lg border-2 border-white/40 bg-white/15 px-6 py-3 font-bold text-white backdrop-blur-md transition-all hover:scale-105 hover:bg-white/25 active:scale-95'
-                    onClick={scrollToContact}
-                    type='button'>
-                    {dict.cta_quote}
-                  </button>
-                </div>
-
-                <div
-                  className='animate-fade-in-up mt-8 flex flex-wrap gap-3'
-                  data-scroll
-                  data-scroll-delay='0.3'>
-                  {benefits.map((t) => (
-                    <span
-                      key={t}
-                      className='inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/15 px-4 py-2 text-sm font-semibold text-white backdrop-blur-md'>
-                      {t === 'Fast Response' && '⚡'}
-                      {t === 'Skilled Operators' && '👷'}
-                      {t === 'Modern Equipment' && '🏗️'}
-                      {t === 'Best Prices' && '💰'}
-                      {t}
-                    </span>
-                  ))}
-                </div>
+              <div
+                className='animate-fade-in-up mt-8 flex flex-wrap justify-center lg:justify-start gap-4'
+                data-scroll
+                data-scroll-delay='0.2'>
+                <a
+                  className='group relative flex items-center gap-3 overflow-hidden rounded-lg bg-gradient-to-r from-blue-600 to-blue-700 px-8 py-4 font-bold text-white shadow-lg transition-all hover:scale-105 active:scale-95'
+                  href={`tel:${PHONE}`}>
+                  <FiPhone className='h-5 w-5' />
+                  Call Now: {PHONE}
+                  <div className='absolute inset-0 -translate-x-full transform bg-white/20 transition-transform duration-300 group-hover:translate-x-0' />
+                </a>
+                <a
+                  className='group relative flex items-center gap-3 overflow-hidden rounded-lg bg-gradient-to-r from-green-500 to-green-600 px-8 py-4 font-bold text-white shadow-lg transition-all hover:scale-105 active:scale-95'
+                  href={whatsappLink()}
+                  target='_blank'
+                  rel='noopener noreferrer'>
+                  <SiWhatsapp className='h-5 w-5' />
+                  WhatsApp Inquiry
+                  <div className='absolute inset-0 -translate-x-full transform bg-white/20 transition-transform duration-300 group-hover:translate-x-0' />
+                </a>
+                <button
+                  className='rounded-lg border-2 border-white/40 bg-white/15 px-8 py-4 font-bold text-white backdrop-blur-md transition-all hover:scale-105 hover:bg-white/25 active:scale-95'
+                  onClick={scrollToContact}
+                  type='button'>
+                  Get Free Quote →
+                </button>
               </div>
 
               <div
-                className='relative hidden lg:block'
+                className='animate-fade-in-up mt-8 flex flex-wrap justify-center lg:justify-start gap-3'
                 data-scroll
-                data-scroll-speed='-0.2'>
-                <div className='relative'>
-                  <div className='absolute -inset-8 rounded-full bg-gradient-to-r from-blue-500/30 to-cyan-500/30 blur-3xl' />
-                  <div className='relative rounded-3xl border border-white/20 bg-white/10 p-6 shadow-2xl backdrop-blur-xl'>
-                    <div className='relative overflow-hidden rounded-2xl'>
-                      <div className='absolute inset-0 bg-gradient-to-br from-white/10 via-transparent to-cyan-500/10' />
-                      <div className='relative mx-auto aspect-square max-w-md'>
-                        <Image
-                          src='/banner2.jpeg'
-                          alt='Construction and excavation services illustration'
-                          fill
-                          className='animate-float object-contain p-4'
-                          priority
-                        />
-                      </div>
-                    </div>
-                    <div className='mt-6 grid grid-cols-3 gap-3'>
-                      {[
-                        { src: IMAGES.jcb, alt: 'JCB equipment working' },
-                        { src: IMAGES.excavation, alt: 'Excavation work' },
-                        { src: IMAGES.leveling, alt: 'Leveling work' },
-                      ].map((img) => (
-                        <button
-                          key={img.src}
-                          className='group relative overflow-hidden rounded-xl border border-white/20 transition-all duration-300 hover:scale-110 hover:shadow-xl'
-                          type='button'
-                          onClick={() =>
-                            setLightbox({
-                              open: true,
-                              src: img.src,
-                              alt: img.alt,
-                            })
-                          }>
-                          <div className='relative h-24'>
-                            <Image
-                              src={img.src}
-                              alt={img.alt}
-                              fill
-                              className='object-cover transition duration-500 group-hover:scale-125'
-                              sizes='(max-width: 768px) 100px, 150px'
-                            />
-                            <div className='absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 transition-opacity group-hover:opacity-100' />
-                          </div>
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-                </div>
+                data-scroll-delay='0.3'>
+                {benefits.map((t) => (
+                  <span
+                    key={t}
+                    className='inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/15 px-4 py-2 text-sm font-semibold text-white backdrop-blur-md'>
+                    {t}
+                  </span>
+                ))}
               </div>
             </div>
 
-            <div className='mt-16 grid grid-cols-2 gap-4 sm:mt-20 sm:grid-cols-4 sm:gap-6'>
+            <div className='mt-20 grid grid-cols-2 gap-4 sm:mt-24 sm:grid-cols-4 sm:gap-6'>
               {stats.map((stat, i) => (
                 <StatCard
                   key={i}
@@ -1021,20 +1027,20 @@ export default function HomePage() {
         {/* About Section */}
         <section
           id='about'
-          className='scroll-mt-16 py-16 sm:py-24'>
+          className='scroll-mt-16 py-20 sm:py-28'>
           <div className='mx-auto max-w-7xl px-4 sm:px-6 lg:px-8'>
             <SectionHeading
-              eyebrow={dict.nav_about}
-              title={dict.about_title}
-              desc={dict.about_p}
+              eyebrow='About Us'
+              title='Building Excellence Since 2012'
+              desc='Kose Construction has been at the forefront of the construction industry, delivering quality, reliability, and excellence in every project we undertake.'
             />
 
-            <div className='mt-12 grid gap-12 lg:grid-cols-2 lg:gap-16'>
+            <div className='mt-16 grid gap-12 lg:grid-cols-2 lg:gap-20'>
               <div
                 className='grid grid-cols-2 gap-4'
                 data-scroll>
                 <div className='space-y-4'>
-                  <div className='group relative h-48 overflow-hidden rounded-2xl shadow-xl sm:h-56'>
+                  <div className='group relative h-56 overflow-hidden rounded-2xl shadow-xl sm:h-64'>
                     <Image
                       src={IMAGES.about1}
                       alt='Heavy equipment at work'
@@ -1055,7 +1061,7 @@ export default function HomePage() {
                     <div className='absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent opacity-0 transition-opacity group-hover:opacity-100' />
                   </div>
                 </div>
-                <div className='space-y-4 pt-6 sm:pt-12'>
+                <div className='space-y-4 pt-8 sm:pt-16'>
                   <div className='group relative h-64 overflow-hidden rounded-2xl shadow-xl sm:h-72'>
                     <Image
                       src={IMAGES.about3}
@@ -1066,7 +1072,7 @@ export default function HomePage() {
                     />
                     <div className='absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent opacity-0 transition-opacity group-hover:opacity-100' />
                   </div>
-                  <div className='group relative h-48 overflow-hidden rounded-2xl shadow-xl sm:h-56'>
+                  <div className='group relative h-56 overflow-hidden rounded-2xl shadow-xl sm:h-64'>
                     <Image
                       src={IMAGES.about4}
                       alt='Modern construction equipment'
@@ -1079,29 +1085,55 @@ export default function HomePage() {
                 </div>
               </div>
 
-              <div className='grid gap-5'>
-                {dict.about_cards?.map((c, i) => (
-                  <div
-                    key={c.title}
-                    className='group relative overflow-hidden rounded-2xl bg-gradient-to-br from-white/80 to-white/40 p-5 shadow-lg backdrop-blur-sm transition-all duration-500 hover:scale-105 hover:shadow-xl dark:from-slate-800/80 dark:to-slate-700/40'
-                    data-scroll
-                    data-scroll-delay={`${i * 0.1}s`}>
-                    <div className='absolute inset-0 bg-gradient-to-br from-blue-500/10 via-transparent to-cyan-500/10 opacity-0 transition-opacity duration-500 group-hover:opacity-100' />
-                    <div className='relative flex items-start gap-4'>
-                      <div className='flex-shrink-0 rounded-xl bg-gradient-to-br from-blue-500/20 to-cyan-500/20 p-2 transition-all duration-500 group-hover:scale-110'>
-                        <FiCheck className='h-5 w-5 text-blue-600 dark:text-blue-400' />
-                      </div>
-                      <div>
-                        <h3 className='text-lg font-bold text-slate-900 dark:text-white'>
-                          {c.title}
-                        </h3>
-                        <p className='mt-1 text-sm text-slate-600 dark:text-slate-300'>
-                          {c.desc}
-                        </p>
+              <div className='grid gap-6'>
+                <p className='text-lg leading-relaxed text-slate-600 dark:text-slate-300'>
+                  Over the past decade, Kose Construction has established itself
+                  as a premier construction and excavation company in Betul and
+                  surrounding areas. Our commitment to quality, safety, and
+                  customer satisfaction has made us the preferred choice for
+                  hundreds of satisfied clients.
+                </p>
+                <div className='grid gap-5'>
+                  {[
+                    {
+                      title: '100+ Expert Team Members',
+                      desc: 'Our skilled workforce includes certified operators, engineers, and support staff.',
+                    },
+                    {
+                      title: 'Modern Equipment Fleet',
+                      desc: 'We maintain a fleet of 50+ heavy machinery including JCBs, excavators, and bulldozers.',
+                    },
+                    {
+                      title: 'Quality Assurance',
+                      desc: 'Every project undergoes rigorous quality checks and follows industry best practices.',
+                    },
+                    {
+                      title: 'Eco-Friendly Practices',
+                      desc: 'We adopt sustainable construction methods and minimize environmental impact.',
+                    },
+                  ].map((c, i) => (
+                    <div
+                      key={c.title}
+                      className='group relative overflow-hidden rounded-2xl bg-gradient-to-br from-white/80 to-white/40 p-5 shadow-lg backdrop-blur-sm transition-all duration-500 hover:scale-105 hover:shadow-xl dark:from-slate-800/80 dark:to-slate-700/40'
+                      data-scroll
+                      data-scroll-delay={`${i * 0.1}s`}>
+                      <div className='absolute inset-0 bg-gradient-to-br from-blue-500/10 via-transparent to-cyan-500/10 opacity-0 transition-opacity duration-500 group-hover:opacity-100' />
+                      <div className='relative flex items-start gap-4'>
+                        <div className='flex-shrink-0 rounded-xl bg-gradient-to-br from-blue-500/20 to-cyan-500/20 p-2 transition-all duration-500 group-hover:scale-110'>
+                          <FiCheck className='h-5 w-5 text-blue-600 dark:text-blue-400' />
+                        </div>
+                        <div>
+                          <h3 className='text-lg font-bold text-slate-900 dark:text-white'>
+                            {c.title}
+                          </h3>
+                          <p className='mt-1 text-sm text-slate-600 dark:text-slate-300'>
+                            {c.desc}
+                          </p>
+                        </div>
                       </div>
                     </div>
-                  </div>
-                ))}
+                  ))}
+                </div>
               </div>
             </div>
           </div>
@@ -1110,15 +1142,15 @@ export default function HomePage() {
         {/* Services Section */}
         <section
           id='services'
-          className='scroll-mt-16 bg-gradient-to-b from-slate-50 to-white py-16 sm:py-24 dark:from-slate-900/50 dark:to-slate-900'>
+          className='scroll-mt-16 bg-gradient-to-b from-slate-50 to-white py-20 sm:py-28 dark:from-slate-900/50 dark:to-slate-900'>
           <div className='mx-auto max-w-7xl px-4 sm:px-6 lg:px-8'>
             <SectionHeading
-              eyebrow={dict.nav_services}
-              title={dict.services_title}
-              desc={dict.services_desc}
+              eyebrow='Our Services'
+              title='Comprehensive Construction Solutions'
+              desc='From excavation to material supply, we offer a complete range of construction services tailored to your needs.'
             />
 
-            <div className='mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4'>
+            <div className='mt-16 grid gap-6 sm:grid-cols-2 lg:grid-cols-4'>
               {SERVICES.map((s, i) => {
                 const k = `s_${s.key}`;
                 const entry = dict[k];
@@ -1126,15 +1158,15 @@ export default function HomePage() {
                 return (
                   <div
                     key={s.key}
-                    className='group relative overflow-hidden rounded-2xl bg-gradient-to-br from-white/80 to-white/40 p-5 shadow-lg backdrop-blur-sm transition-all duration-500 hover:-translate-y-2 hover:shadow-xl dark:from-slate-800/80 dark:to-slate-700/40'
+                    className='group relative overflow-hidden rounded-2xl bg-gradient-to-br from-white/80 to-white/40 p-6 shadow-lg backdrop-blur-sm transition-all duration-500 hover:-translate-y-2 hover:shadow-xl dark:from-slate-800/80 dark:to-slate-700/40'
                     data-scroll
                     data-scroll-delay={`${i * 0.05}s`}>
                     <div className='absolute inset-0 bg-gradient-to-br from-blue-500/10 via-transparent to-cyan-500/10 opacity-0 transition-opacity duration-500 group-hover:opacity-100' />
                     <div className='relative z-10'>
-                      <div className='mb-4 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br from-blue-500/20 to-cyan-500/20 transition-all duration-300 group-hover:scale-110'>
-                        <IconComponent className='h-6 w-6 text-blue-600 dark:text-blue-400' />
+                      <div className='mb-4 inline-flex h-14 w-14 items-center justify-center rounded-xl bg-gradient-to-br from-blue-500/20 to-cyan-500/20 transition-all duration-300 group-hover:scale-110'>
+                        <IconComponent className='h-7 w-7 text-blue-600 dark:text-blue-400' />
                       </div>
-                      <h3 className='text-lg font-bold text-slate-900 dark:text-white'>
+                      <h3 className='text-xl font-bold text-slate-900 dark:text-white'>
                         {entry?.title}
                       </h3>
                       <p className='mt-2 text-sm text-slate-600 dark:text-slate-300'>
@@ -1142,10 +1174,10 @@ export default function HomePage() {
                       </p>
                       <button
                         onClick={scrollToContact}
-                        className='mt-3 inline-flex items-center gap-1 text-sm font-bold text-blue-600 transition-all duration-300 group-hover:gap-2 dark:text-cyan-400'
+                        className='mt-4 inline-flex items-center gap-2 text-sm font-bold text-blue-600 transition-all duration-300 group-hover:gap-3 dark:text-cyan-400'
                         type='button'>
-                        Learn More
-                        <FiArrowRight className='h-3 w-3 transition-transform group-hover:translate-x-1' />
+                        Get Quote
+                        <FiArrowRight className='h-4 w-4 transition-transform group-hover:translate-x-1' />
                       </button>
                     </div>
                   </div>
@@ -1158,15 +1190,15 @@ export default function HomePage() {
         {/* Why Choose Us Section */}
         <section
           id='why'
-          className='scroll-mt-16 py-16 sm:py-24'>
+          className='scroll-mt-16 py-20 sm:py-28'>
           <div className='mx-auto max-w-7xl px-4 sm:px-6 lg:px-8'>
             <SectionHeading
               eyebrow='Why Choose Us'
               title='We Deliver Excellence in Every Project'
-              desc='What makes us the preferred choice for construction and excavation services'
+              desc='Discover what makes Kose Construction the preferred choice for hundreds of satisfied customers across the region.'
             />
 
-            <div className='mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3'>
+            <div className='mt-16 grid gap-6 sm:grid-cols-2 lg:grid-cols-3'>
               {whyChooseUs.map((item, index) => (
                 <WhyCard
                   key={index}
@@ -1181,15 +1213,15 @@ export default function HomePage() {
         </section>
 
         {/* Testimonials Section */}
-        <section className='bg-gradient-to-b from-white to-slate-50 py-16 sm:py-24 dark:from-slate-900 dark:to-slate-900/50'>
+        <section className='bg-gradient-to-b from-white to-slate-50 py-20 sm:py-28 dark:from-slate-900 dark:to-slate-900/50'>
           <div className='mx-auto max-w-7xl px-4 sm:px-6 lg:px-8'>
             <SectionHeading
-              eyebrow='Testimonials'
+              eyebrow='Client Testimonials'
               title='What Our Clients Say'
-              desc="Don't just take our word for it - hear from our satisfied customers"
+              desc="Don't just take our word for it - hear from our satisfied customers about their experience with Kose Construction."
             />
 
-            <div className='mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3'>
+            <div className='mt-16 grid gap-6 sm:grid-cols-2 lg:grid-cols-3'>
               {testimonials.map((testimonial, i) => (
                 <TestimonialCard
                   key={i}
@@ -1200,31 +1232,30 @@ export default function HomePage() {
           </div>
         </section>
 
-           {/* Gallery Section - Fixed Filter with Visible Images */}
+        {/* Gallery Section */}
         <section
           id='gallery'
-          className='scroll-mt-16 py-16 sm:py-24'>
+          className='scroll-mt-16 py-20 sm:py-28'>
           <div className='mx-auto max-w-7xl px-4 sm:px-6 lg:px-8'>
             <SectionHeading
-              eyebrow={dict.nav_gallery}
-              title={dict.gallery_title}
-              desc={dict.gallery_desc}
+              eyebrow='Our Work'
+              title='Project Gallery'
+              desc='Browse through our portfolio of successful projects showcasing our expertise and quality workmanship.'
             />
 
-            {/* Filter Buttons */}
             <div className='mt-8 flex flex-wrap justify-center gap-2 sm:mt-12 sm:gap-3'>
               {[
-                { id: 'all', label: dict.filter_all || 'All' },
-                { id: 'jcb', label: dict.filter_jcb || 'JCB' },
-                { id: 'excavation', label: dict.filter_excavation || 'Excavation' },
-                { id: 'level', label: dict.filter_level || 'Leveling' },
-                { id: 'pond', label: dict.filter_pond || 'Pond' },
-                { id: 'material', label: dict.filter_material || 'Material' },
+                { id: 'all', label: 'All Projects' },
+                { id: 'jcb', label: 'JCB Services' },
+                { id: 'excavation', label: 'Excavation' },
+                { id: 'level', label: 'Land Leveling' },
+                { id: 'pond', label: 'Pond Construction' },
+                { id: 'material', label: 'Material Supply' },
               ].map((f) => (
                 <button
                   key={f.id}
                   className={cx(
-                    'rounded-full px-4 py-2 text-sm font-bold transition-all duration-300 sm:px-5 sm:py-2.5',
+                    'rounded-full px-5 py-2.5 text-sm font-bold transition-all duration-300',
                     filter === f.id
                       ? 'scale-105 bg-gradient-to-r from-blue-600 to-cyan-600 text-white shadow-lg'
                       : 'border border-slate-300 bg-white/80 text-slate-700 shadow-sm backdrop-blur-sm transition-all hover:scale-105 hover:border-blue-500 dark:border-slate-600 dark:bg-slate-800/80 dark:text-slate-300 dark:hover:border-cyan-500',
@@ -1240,21 +1271,21 @@ export default function HomePage() {
                 </button>
               ))}
             </div>
-            
-            {/* Gallery Grid - REMOVED data-scroll attributes */}
-            <div className='mt-8 grid gap-5 sm:mt-12 sm:grid-cols-2 lg:grid-cols-4'>
+
+            <div className='mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4'>
               {filteredGallery.length > 0 ? (
                 filteredGallery.map((g, i) => (
                   <div
                     key={`${filter}-${g.id || i}`}
                     className='group relative cursor-pointer overflow-hidden rounded-2xl shadow-lg transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl'
-                    style={{ opacity: 1, visibility: 'visible' }} // Force visibility
-                    onClick={() => setLightbox({ 
-                      open: true, 
-                      src: g.src, 
-                      alt: g.alt || g.altKey || 'Gallery image' 
-                    })}>
-                    <div className='relative h-56 overflow-hidden rounded-2xl bg-slate-200 dark:bg-slate-700'>
+                    onClick={() =>
+                      setLightbox({
+                        open: true,
+                        src: g.src,
+                        alt: g.alt || g.altKey || 'Gallery image',
+                      })
+                    }>
+                    <div className='relative h-64 overflow-hidden rounded-2xl bg-slate-200 dark:bg-slate-700'>
                       <Image
                         src={g.src}
                         alt={g.alt || g.altKey || 'Gallery image'}
@@ -1263,12 +1294,15 @@ export default function HomePage() {
                         sizes='(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 25vw'
                         onError={(e) => {
                           console.error(`Failed to load image: ${g.src}`);
-                          e.currentTarget.src = 'https://via.placeholder.com/400x300?text=Image+Not+Found';
+                          e.currentTarget.src =
+                            'https://via.placeholder.com/400x300?text=Image+Not+Found';
                         }}
                       />
                       <div className='absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100' />
-                      <div className='absolute bottom-0 left-0 right-0 translate-y-full p-3 text-left transition-transform duration-500 group-hover:translate-y-0'>
-                        <p className='text-sm font-bold text-white'>{g.alt || g.altKey || g.category || 'Gallery'}</p>
+                      <div className='absolute bottom-0 left-0 right-0 translate-y-full p-4 text-left transition-transform duration-500 group-hover:translate-y-0'>
+                        <p className='text-sm font-bold text-white'>
+                          {g.alt || g.altKey || g.category || 'Gallery'}
+                        </p>
                       </div>
                     </div>
                   </div>
@@ -1284,7 +1318,7 @@ export default function HomePage() {
                   <button
                     onClick={() => setFilter('all')}
                     className='mt-4 inline-flex items-center gap-2 rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white transition-all hover:bg-blue-700'>
-                    View all images
+                    View all projects
                   </button>
                 </div>
               )}
@@ -1292,37 +1326,38 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* Contact Section */}
+        {/* Contact Section - UPDATED with optional email field */}
         <section
           id='contact'
-          className='scroll-mt-16 bg-gradient-to-b from-slate-50 to-white py-16 sm:py-24 dark:from-slate-900/50 dark:to-slate-900'>
+          className='scroll-mt-16 bg-gradient-to-b from-slate-50 to-white py-20 sm:py-28 dark:from-slate-900/50 dark:to-slate-900'>
           <div className='mx-auto max-w-7xl px-4 sm:px-6 lg:px-8'>
             <SectionHeading
-              eyebrow={dict.nav_contact}
-              title={dict.contact_title}
-              desc='Get in touch with us for a free consultation'
+              eyebrow='Get In Touch'
+              title='Start Your Project Today'
+              desc='Contact us for a free consultation and quote. Our team is ready to bring your vision to life.'
             />
 
-            <div className='mt-12 grid gap-6 lg:grid-cols-2 lg:gap-8'>
+            <div className='mt-16 grid gap-8 lg:grid-cols-2 lg:gap-12'>
               {/* Contact Information */}
               <div
-                className='rounded-2xl bg-gradient-to-br from-white/80 to-white/40 p-6 shadow-lg backdrop-blur-sm transition-all duration-500 hover:shadow-xl sm:p-8 dark:from-slate-800/80 dark:to-slate-700/40'
+                className='rounded-2xl bg-gradient-to-br from-white/80 to-white/40 p-8 shadow-lg backdrop-blur-sm transition-all duration-500 hover:shadow-xl sm:p-10 dark:from-slate-800/80 dark:to-slate-700/40'
                 data-scroll>
                 <h3 className='text-2xl font-bold text-slate-900 dark:text-white'>
                   Contact Information
                 </h3>
                 <p className='mt-2 text-slate-600 dark:text-slate-300'>
-                  We'd love to hear from you. Reach out anytime.
+                  We'd love to hear from you. Reach out anytime for inquiries or
+                  support.
                 </p>
 
-                <div className='mt-6 space-y-5'>
+                <div className='mt-8 space-y-6'>
                   <div className='group flex items-start gap-4'>
                     <div className='flex-shrink-0 rounded-xl bg-gradient-to-br from-blue-500/20 to-cyan-500/20 p-3 transition-all duration-500 group-hover:scale-110'>
                       <FiMapPin className='h-5 w-5 text-blue-600 dark:text-blue-400' />
                     </div>
                     <div>
                       <div className='text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400'>
-                        Address
+                        Visit Us
                       </div>
                       <div className='mt-1 text-sm font-semibold text-slate-800 dark:text-white'>
                         {ADDRESS}
@@ -1336,13 +1371,16 @@ export default function HomePage() {
                     </div>
                     <div>
                       <div className='text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400'>
-                        Phone
+                        Call Us
                       </div>
                       <a
                         href={`tel:${PHONE}`}
                         className='mt-1 text-sm font-semibold text-blue-600 transition-colors hover:text-blue-700 dark:text-cyan-400 dark:hover:text-cyan-300'>
                         {PHONE}
                       </a>
+                      <p className='text-xs text-slate-500 dark:text-slate-400'>
+                        Available 24/7 for emergencies
+                      </p>
                     </div>
                   </div>
 
@@ -1352,26 +1390,29 @@ export default function HomePage() {
                     </div>
                     <div>
                       <div className='text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400'>
-                        Email
+                        Email Us
                       </div>
                       <a
                         href={`mailto:${EMAIL}`}
                         className='mt-1 break-all text-sm font-semibold text-blue-600 transition-colors hover:text-blue-700 dark:text-cyan-400 dark:hover:text-cyan-300'>
                         {EMAIL}
                       </a>
+                      <p className='text-xs text-slate-500 dark:text-slate-400'>
+                        We respond within 24 hours
+                      </p>
                     </div>
                   </div>
 
                   <div className='pt-4'>
-                    <div className='mb-3 text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400'>
-                      Follow Us
+                    <div className='mb-4 text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400'>
+                      Connect With Us
                     </div>
                     <div className='flex gap-3'>
                       <a
                         href={SOCIAL_LINKS.instagram}
                         target='_blank'
                         rel='noopener noreferrer'
-                        className='flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-purple-500 via-pink-500 to-orange-400 text-white transition-all duration-300 hover:scale-110 hover:shadow-lg'
+                        className='flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-purple-500 via-pink-500 to-orange-400 text-white transition-all duration-300 hover:scale-110 hover:shadow-lg'
                         aria-label='Instagram'>
                         <FiInstagram className='h-5 w-5' />
                       </a>
@@ -1379,7 +1420,7 @@ export default function HomePage() {
                         href={SOCIAL_LINKS.facebook}
                         target='_blank'
                         rel='noopener noreferrer'
-                        className='flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-blue-700 to-blue-800 text-white transition-all duration-300 hover:scale-110 hover:shadow-lg'
+                        className='flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-blue-700 to-blue-800 text-white transition-all duration-300 hover:scale-110 hover:shadow-lg'
                         aria-label='Facebook'>
                         <FiFacebook className='h-5 w-5' />
                       </a>
@@ -1387,7 +1428,7 @@ export default function HomePage() {
                         href={SOCIAL_LINKS.linkedin}
                         target='_blank'
                         rel='noopener noreferrer'
-                        className='flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-blue-700 to-blue-900 text-white transition-all duration-300 hover:scale-110 hover:shadow-lg'
+                        className='flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-blue-700 to-blue-900 text-white transition-all duration-300 hover:scale-110 hover:shadow-lg'
                         aria-label='LinkedIn'>
                         <FiLinkedin className='h-5 w-5' />
                       </a>
@@ -1395,20 +1436,21 @@ export default function HomePage() {
                   </div>
                 </div>
 
-                <div className='mt-6 overflow-hidden rounded-xl shadow-lg'>
+                <div className='mt-8 overflow-hidden rounded-xl shadow-lg'>
                   <iframe
-                    title={dict.map_title}
+                    title='Our Location'
                     src={mapEmbedUrl()}
                     loading='lazy'
-                    className='h-56 w-full'
+                    className='h-64 w-full'
                     style={{ border: 0 }}
+                    allowFullScreen
                   />
                 </div>
               </div>
 
-              {/* Contact Form */}
+              {/* Contact Form - Email is now optional */}
               <div
-                className='rounded-2xl bg-gradient-to-br from-white/80 to-white/40 p-6 shadow-lg backdrop-blur-sm transition-all duration-500 hover:shadow-xl sm:p-8 dark:from-slate-800/80 dark:to-slate-700/40'
+                className='rounded-2xl bg-gradient-to-br from-white/80 to-white/40 p-8 shadow-lg backdrop-blur-sm transition-all duration-500 hover:shadow-xl sm:p-10 dark:from-slate-800/80 dark:to-slate-700/40'
                 data-scroll
                 data-scroll-delay='0.2s'>
                 <h3 className='text-2xl font-bold text-slate-900 dark:text-white'>
@@ -1419,19 +1461,19 @@ export default function HomePage() {
                 </p>
 
                 <form
-                  className='mt-6 space-y-4'
+                  className='mt-8 space-y-5'
                   onSubmit={onSubmit}>
-                  <div className='grid gap-4 sm:grid-cols-2'>
+                  <div className='grid gap-5 sm:grid-cols-2'>
                     <div>
                       <label
-                        className='mb-1 block text-sm font-bold text-slate-700 dark:text-slate-300'
+                        className='mb-1.5 block text-sm font-bold text-slate-700 dark:text-slate-300'
                         htmlFor='name'>
                         Full Name *
                       </label>
                       <input
                         id='name'
                         className={cx(
-                          'w-full rounded-lg border px-4 py-2 text-slate-900 shadow-sm outline-none transition-all focus:ring-2 dark:text-white',
+                          'w-full rounded-lg border px-4 py-2.5 text-slate-900 shadow-sm outline-none transition-all focus:ring-2 dark:text-white',
                           fieldError('name')
                             ? 'border-red-500 focus:border-red-500 focus:ring-red-500/20'
                             : 'border-slate-300 bg-white/80 focus:border-blue-500 focus:ring-blue-500/20 dark:border-slate-600 dark:bg-slate-800/80 dark:focus:border-cyan-500',
@@ -1441,27 +1483,27 @@ export default function HomePage() {
                           setForm((s) => ({ ...s, name: e.target.value }))
                         }
                         onBlur={() => onBlur('name')}
-                        placeholder='Your full name'
+                        placeholder='Enter your full name'
                         required
                         minLength={2}
                       />
                       {fieldError('name') && (
                         <div className='mt-1 text-xs font-bold text-red-500'>
-                          Minimum 2 characters
+                          Please enter at least 2 characters
                         </div>
                       )}
                     </div>
 
                     <div>
                       <label
-                        className='mb-1 block text-sm font-bold text-slate-700 dark:text-slate-300'
+                        className='mb-1.5 block text-sm font-bold text-slate-700 dark:text-slate-300'
                         htmlFor='mobile'>
                         Mobile Number *
                       </label>
                       <input
                         id='mobile'
                         className={cx(
-                          'w-full rounded-lg border px-4 py-2 text-slate-900 shadow-sm outline-none transition-all focus:ring-2 dark:text-white',
+                          'w-full rounded-lg border px-4 py-2.5 text-slate-900 shadow-sm outline-none transition-all focus:ring-2 dark:text-white',
                           fieldError('mobile')
                             ? 'border-red-500 focus:border-red-500 focus:ring-red-500/20'
                             : 'border-slate-300 bg-white/80 focus:border-blue-500 focus:ring-blue-500/20 dark:border-slate-600 dark:bg-slate-800/80 dark:focus:border-cyan-500',
@@ -1471,30 +1513,30 @@ export default function HomePage() {
                           setForm((s) => ({ ...s, mobile: e.target.value }))
                         }
                         onBlur={() => onBlur('mobile')}
-                        placeholder='10-digit mobile number'
+                        placeholder='Enter 10-digit mobile number'
                         required
                         inputMode='numeric'
                         minLength={10}
                       />
                       {fieldError('mobile') && (
                         <div className='mt-1 text-xs font-bold text-red-500'>
-                          Minimum 10 digits
+                          Please enter a valid 10-digit number
                         </div>
                       )}
                     </div>
                   </div>
 
-                  <div className='grid gap-4 sm:grid-cols-2'>
+                  <div className='grid gap-5 sm:grid-cols-2'>
                     <div>
                       <label
-                        className='mb-1 block text-sm font-bold text-slate-700 dark:text-slate-300'
+                        className='mb-1.5 block text-sm font-bold text-slate-700 dark:text-slate-300'
                         htmlFor='email'>
-                        Email Address *
+                        Email Address <span className='text-xs font-normal text-slate-500'>(Optional)</span>
                       </label>
                       <input
                         id='email'
                         className={cx(
-                          'w-full rounded-lg border px-4 py-2 text-slate-900 shadow-sm outline-none transition-all focus:ring-2 dark:text-white',
+                          'w-full rounded-lg border px-4 py-2.5 text-slate-900 shadow-sm outline-none transition-all focus:ring-2 dark:text-white',
                           fieldError('email')
                             ? 'border-red-500 focus:border-red-500 focus:ring-red-500/20'
                             : 'border-slate-300 bg-white/80 focus:border-blue-500 focus:ring-blue-500/20 dark:border-slate-600 dark:bg-slate-800/80 dark:focus:border-cyan-500',
@@ -1504,27 +1546,26 @@ export default function HomePage() {
                           setForm((s) => ({ ...s, email: e.target.value }))
                         }
                         onBlur={() => onBlur('email')}
-                        placeholder='your@email.com'
-                        required
+                        placeholder='your@email.com (optional)'
                         type='email'
                       />
                       {fieldError('email') && (
                         <div className='mt-1 text-xs font-bold text-red-500'>
-                          Enter a valid email
+                          Please enter a valid email address
                         </div>
                       )}
                     </div>
 
                     <div>
                       <label
-                        className='mb-1 block text-sm font-bold text-slate-700 dark:text-slate-300'
+                        className='mb-1.5 block text-sm font-bold text-slate-700 dark:text-slate-300'
                         htmlFor='service'>
                         Service Required *
                       </label>
                       <select
                         id='service'
                         className={cx(
-                          'w-full rounded-lg border px-4 py-2 text-slate-900 shadow-sm outline-none transition-all focus:ring-2 dark:text-white',
+                          'w-full rounded-lg border px-4 py-2.5 text-slate-900 shadow-sm outline-none transition-all focus:ring-2 dark:text-white',
                           fieldError('service')
                             ? 'border-red-500 focus:border-red-500 focus:ring-red-500/20'
                             : 'border-slate-300 bg-white/80 focus:border-blue-500 focus:ring-blue-500/20 dark:border-slate-600 dark:bg-slate-800/80 dark:focus:border-cyan-500',
@@ -1558,14 +1599,14 @@ export default function HomePage() {
 
                   <div>
                     <label
-                      className='mb-1 block text-sm font-bold text-slate-700 dark:text-slate-300'
+                      className='mb-1.5 block text-sm font-bold text-slate-700 dark:text-slate-300'
                       htmlFor='message'>
-                      Message *
+                      Message / Project Details *
                     </label>
                     <textarea
                       id='message'
                       className={cx(
-                        'w-full rounded-lg border px-4 py-2 text-slate-900 shadow-sm outline-none transition-all focus:ring-2 dark:text-white',
+                        'w-full rounded-lg border px-4 py-2.5 text-slate-900 shadow-sm outline-none transition-all focus:ring-2 dark:text-white',
                         fieldError('message')
                           ? 'border-red-500 focus:border-red-500 focus:ring-red-500/20'
                           : 'border-slate-300 bg-white/80 focus:border-blue-500 focus:ring-blue-500/20 dark:border-slate-600 dark:bg-slate-800/80 dark:focus:border-cyan-500',
@@ -1575,20 +1616,20 @@ export default function HomePage() {
                         setForm((s) => ({ ...s, message: e.target.value }))
                       }
                       onBlur={() => onBlur('message')}
-                      placeholder='Tell us about your project requirements...'
+                      placeholder='Tell us about your project requirements, timeline, and budget...'
                       required
                       minLength={10}
-                      rows={4}
+                      rows={5}
                     />
                     {fieldError('message') && (
                       <div className='mt-1 text-xs font-bold text-red-500'>
-                        Minimum 10 characters
+                        Please provide more details (minimum 10 characters)
                       </div>
                     )}
                   </div>
 
                   <button
-                    className='flex w-full items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-blue-600 to-cyan-600 px-6 py-3 font-bold text-white shadow-lg transition-all hover:scale-105 hover:shadow-xl active:scale-95 disabled:opacity-50 disabled:hover:scale-100'
+                    className='flex w-full items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-blue-600 to-cyan-600 px-6 py-3.5 font-bold text-white shadow-lg transition-all hover:scale-105 hover:shadow-xl active:scale-95 disabled:opacity-50 disabled:hover:scale-100'
                     type='submit'
                     disabled={sending}
                     aria-busy={sending}>
@@ -1598,11 +1639,12 @@ export default function HomePage() {
                         Sending...
                       </>
                     ) : (
-                      'Send Message'
+                      'Send Message →'
                     )}
                   </button>
                   <p className='text-center text-xs font-medium text-slate-500 dark:text-slate-400'>
-                    We respect your privacy. Your information is safe with us.
+                    🔒 We respect your privacy. Your information is safe with
+                    us.
                   </p>
                 </form>
               </div>
@@ -1612,7 +1654,7 @@ export default function HomePage() {
       </main>
 
       {/* Footer */}
-      <footer className='border-t border-slate-200 bg-gradient-to-b from-white to-slate-50 py-8 dark:border-slate-800 dark:from-slate-950 dark:to-slate-900 sm:py-12'>
+      <footer className='border-t border-slate-200 bg-gradient-to-b from-white to-slate-50 py-12 dark:border-slate-800 dark:from-slate-950 dark:to-slate-900 sm:py-16'>
         <div className='mx-auto max-w-7xl px-4 sm:px-6 lg:px-8'>
           <div className='grid gap-8 sm:grid-cols-2 lg:grid-cols-4'>
             {/* Brand Column with Logo */}
@@ -1634,19 +1676,20 @@ export default function HomePage() {
                     {dict.brand}
                   </h3>
                   <p className='text-xs text-slate-500 dark:text-slate-400'>
-                    Est. 2014
+                    Est. 2012
                   </p>
                 </div>
               </div>
               <p className='mt-4 text-sm text-slate-600 dark:text-slate-400'>
-                {dict.footer_about}
+                {dict.footer_about} Quality construction and excavation services
+                with over a decade of excellence.
               </p>
               <div className='mt-4 flex justify-center gap-2 sm:justify-start'>
                 <a
                   href={SOCIAL_LINKS.instagram}
                   target='_blank'
                   rel='noopener noreferrer'
-                  className='flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-purple-500 via-pink-500 to-orange-400 text-white transition-all hover:scale-110'
+                  className='flex h-9 w-9 items-center justify-center rounded-lg bg-gradient-to-br from-purple-500 via-pink-500 to-orange-400 text-white transition-all hover:scale-110'
                   aria-label='Instagram'>
                   <FiInstagram className='h-4 w-4' />
                 </a>
@@ -1654,7 +1697,7 @@ export default function HomePage() {
                   href={SOCIAL_LINKS.facebook}
                   target='_blank'
                   rel='noopener noreferrer'
-                  className='flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-blue-700 to-blue-800 text-white transition-all hover:scale-110'
+                  className='flex h-9 w-9 items-center justify-center rounded-lg bg-gradient-to-br from-blue-700 to-blue-800 text-white transition-all hover:scale-110'
                   aria-label='Facebook'>
                   <FiFacebook className='h-4 w-4' />
                 </a>
@@ -1662,7 +1705,7 @@ export default function HomePage() {
                   href={SOCIAL_LINKS.linkedin}
                   target='_blank'
                   rel='noopener noreferrer'
-                  className='flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-blue-700 to-blue-900 text-white transition-all hover:scale-110'
+                  className='flex h-9 w-9 items-center justify-center rounded-lg bg-gradient-to-br from-blue-700 to-blue-900 text-white transition-all hover:scale-110'
                   aria-label='LinkedIn'>
                   <FiLinkedin className='h-4 w-4' />
                 </a>
@@ -1742,7 +1785,7 @@ export default function HomePage() {
           {/* Copyright */}
           <div className='mt-8 border-t border-slate-200 pt-6 text-center text-xs text-slate-500 dark:border-slate-800 dark:text-slate-400'>
             &copy; {new Date().getFullYear()} {dict.brand}. All rights reserved.
-            | Crafted with ❤️
+            | Crafted with ❤️ for quality construction
           </div>
         </div>
       </footer>
@@ -1786,11 +1829,13 @@ export default function HomePage() {
           alt={lightbox.alt}
           onClose={() => setLightbox({ open: false, src: '', alt: '' })}
         />
-        <Toast
-          type={toast.type}
-          message={toast.message}
-          onClose={() => setToast({ type: 'success', message: '' })}
-        />
+        {toast.message && (
+          <Toast
+            type={toast.type}
+            message={toast.message}
+            onClose={() => setToast({ type: 'success', message: '' })}
+          />
+        )}
       </Suspense>
 
       <style
